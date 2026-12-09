@@ -6,6 +6,6 @@
   "main": "src/index.ts",
   // Node.js compatibility is on by default for dates from 2026-08-04,
   // so no nodejs_compat flag is needed.
-  "compatibility_date": "2026-12-09",
+  "compatibility_date": "2026-12-06",
   "observability": { "enabled": true }
 }
