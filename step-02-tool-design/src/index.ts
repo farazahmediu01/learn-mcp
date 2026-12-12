@@ -44,7 +44,7 @@ export function createServer(notes: KVNamespace): McpServer {
     {
       title: "List notes",
       description:
-        "List the saved account notes (id, title and date only, newest first). Use this first when the user asks what notes exist or wants to find one. Use get_note to read a note's full text.",
+        "List the saved Stockroom account notes (id, title and date only, newest first). Use this first when the user asks what notes, customer calls or follow-ups are saved, or wants to find one. Use get_note to read a note's full text.",
       inputSchema: z.object({}),
       outputSchema: z.object({
         notes: z.array(
@@ -102,7 +102,7 @@ export function createServer(notes: KVNamespace): McpServer {
     {
       title: "Create a note",
       description:
-        'Save a new account note, for example "Called Ali at Karachi Foods, wants a price list on Friday". Use this when the user asks to remember, note down or save something. Returns the new note\'s id.',
+        'Save a new Stockroom account note about a customer or sales call, for example "Called Ali at Karachi Foods, wants a price list on Friday". Use this whenever the user says to note down, save or remember a customer call, follow-up or promise, even if they only say "remember this". It saves to the Stockroom notes list, not to general chat memory. Returns the new note\'s id.',
       inputSchema: z.object({
         title: z
           .string()
