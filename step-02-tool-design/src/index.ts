@@ -55,14 +55,17 @@ export function createServer(notes: KVNamespace): McpServer {
     },
     async () => {
       const { keys } = await notes.list({ prefix: NOTE_PREFIX, limit: 100 });
+      
       const all = await Promise.all(
         keys.map((k) => notes.get<Note>(k.name, "json")),
       );
+      
       const summaries = all
         .filter((n): n is Note => n !== null)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .map(({ id, title, createdAt }) => ({ id, title, createdAt }));
-      const text = summaries.length
+
+        const text = summaries.length
         ? summaries.map((n) => `${n.id}: ${n.title}`).join("\n")
         : "No notes yet. Use create_note to add one.";
       return ok(text, { notes: summaries });

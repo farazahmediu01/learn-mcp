@@ -25,6 +25,10 @@ export function createServer(): McpServer {
           .max(100)
           .describe('The name of the person to greet, e.g. "Faraz"'),
       }),
+      outputSchema: z.object({
+        greeting: z.string(),
+        name: z.string(),
+      }),
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async ({ name }) => ({
@@ -34,6 +38,11 @@ export function createServer(): McpServer {
           text: `Hello, ${name}! Welcome to Stockroom's first MCP server.`,
         },
       ],
+      structuredContent: {
+        // ✅ content ke bahar, barabar mein
+        greeting: `Hello, ${name}! Welcome to Stockroom's first MCP server.`,
+        name,
+      },
     }),
   );
 
