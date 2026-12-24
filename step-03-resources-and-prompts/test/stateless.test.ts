@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 /** Send one JSON-RPC request to our Worker's /mcp endpoint and return its result. */
 async function rpc(method: string, params: Record<string, unknown>, id = 1) {
-  const response = await exports.default.fetch("http://localhost/mcp", {
+  const response = await exports.default!.fetch("http://localhost/mcp", {
     method: "POST",
     headers: {
       host: "localhost",
